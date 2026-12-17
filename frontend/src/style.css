@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme static {
+  /* ── Colours ─────────────────────────────────────────── */
+  --color-*: initial;
+  --color-white: #ffffff; /* the selected tab pill */
+  --color-black: #000000;
+
+  /* Neutrals: solid, slightly cool graphite. */
+  --color-sidebar: #0b0c0d;  /* sidebar */
+  --color-window: #0f1012;   /* window background */
+  --color-surface: #17191c;  /* cards, panels */
+  --color-raised: #1f2226;   /* selected nav, popovers */
+  --color-control: #272a2f;  /* pressed controls */
+  --color-line: #2a2d32;     /* dividers, borders */
+
+  /* Text ("fg" = foreground). */
+  --color-fg: #edeff2;        /* primary */
+  --color-fg-muted: #a9aeb6;  /* secondary */
+  --color-fg-subtle: #848a93; /* meta, captions */
+
+  /* Signal 1, blue: interaction and progress. */
+  --color-accent: #4aa3ff;
+  --color-accent-hover: #7cbdff;
+  --color-on-accent: #06182b; /* text on blue */
+
+  /* Signal 2: new achievements, and nothing else.
+     Lime by default; Settings can switch it (see [data-new-color] below). */
+  --color-new: #c8f135;
+  --color-on-new: #141a02; /* text on the new colour */
+
+  /* Heatmap: unlocks per day on the blue ramp. */
+  --color-heat-0: #1a1d21;                     /* 0 */
+  --color-heat-1: #16324f;                     /* 1–2 */
+  --color-heat-2: #1d5288;                     /* 3–5 */
+  --color-heat-3: #2e7bc9;                     /* 6–10 */
+  --color-heat-4: var(--color-accent);         /* 11+ */
+  --color-heat-future: var(--color-raised);    /* outline only, days still to come */
+
+  /* ── Type: Inter, one family ─────────────────────────── */
+  --font-*: initial;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --text-*: initial;
+  --text-display: 36px; /* big numbers: 1,284 · 78% */
+  --text-display--line-height: 1.1;
+  --text-display--font-weight: 600;
+  --text-display--letter-spacing: -0.025em;
+
+  --text-number: 24px; /* card numbers: 100% → 78% */
+  --text-number--line-height: 1.2;
+  --text-number--font-weight: 600;
+
+  --text-title: 22px; /* page title */
+  --text-title--line-height: 1.25;
+  --text-title--font-weight: 600;
+
+  --text-section: 17px; /* section heading */
+  --text-section--line-height: 1.3;
+  --text-section--font-weight: 600;
+
+  --text-body-lg: 15px;
+  --text-body-lg--line-height: 1.5;
+  --text-body: 14px;
+  --text-body--line-height: 1.5;
+
+  --text-meta: 13px; /* meta, captions */
+  --text-meta--line-height: 1.4;
+  --text-meta-sm: 12px;
+  --text-meta-sm--line-height: 1.4;
+
+  /* ── Spacing ─────────────────────────────────────────────
+     Tailwind's default step is 4px (p-1 = 4px), which already gives the
+     design's scale: 4 8 12 16 24 32 48 = p-1 p-2 p-3 p-4 p-6 p-8 p-12.
+     So nothing to change here; stick to those steps. */
+
+  /* ── Radius: 6 to 8 px ───────────────────────────────── */
+  --radius-*: initial;
+  --radius-sm: 4px; /* badges, icons */
+  --radius-md: 6px; /* covers, cards, buttons, inputs */
+  --radius-lg: 8px; /* dialogs only */
+}
+
+/* "New" colour picked in Settings → Appearance.
+   Set data-new-color on <html>; every bg-new / text-new follows. */
+[data-new-color="purple"] { --color-new: #b658c4; }
+[data-new-color="amber"]  { --color-new: #ffb547; }
+[data-new-color="mint"]   { --color-new: #5ee0b5; }
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-window font-sans text-body text-fg antialiased;
+    /* Tabular figures everywhere, so 95/100 and 87% line up. */
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
